@@ -1,50 +1,87 @@
-# Welcome to your Expo app 👋
+# Expense Tracker App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native + Expo app to track income and expenses with categories, monthly reporting, and local data persistence.
 
-## Get started
+## Project Overview
 
-1. Install dependencies
+This project is built with Expo Router and TypeScript.
+![alt text](<WhatsApp Image 2026-03-23 at 11.14.04 PM.jpeg>)
 
-   ```bash
-   npm install
-   ```
+It includes:
+- Add income and expense transactions
+- Category selection (Food, Travel, Shopping, Bills, Health, Salary, Freelance, Other)
+- Monthly category report (bar-style chart)
+- Local data storage using AsyncStorage
+- Multi-page navigation (Home <-> Details)
 
-2. Start the app
+## Tech Stack
 
-   ```bash
-   npx expo start
-   ```
+- Expo SDK 54
+- React Native 0.81
+- Expo Router
+- TypeScript
+- AsyncStorage (`@react-native-async-storage/async-storage`)
 
-In the output, you'll find options to open the app in a
+## Run The App
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+### 1. Install dependencies
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### 2. Start the development server
 
-## Learn more
+```bash
+npm run start
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+### 3. Open on a platform
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+For Android:
 
-## Join the community
+```bash
+npm run android
+```
 
-Join our community of developers creating universal apps.
+For iOS:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npm run ios
+```
+
+For Web:
+
+```bash
+npm run web
+```
+
+## Available Scripts
+
+- `npm run start` - Start Expo dev server
+- `npm run android` - Open Android target
+- `npm run ios` - Open iOS target
+- `npm run web` - Open Web target
+- `npm run lint` - Run lint checks
+- `npm run reset-project` - Reset starter project structure
+
+## Main Routes
+
+- `/` - Home expense tracker screen
+- `/details` - Example second page with Back and Home navigation
+- `/modal` - Modal screen
+
+## Important Files
+
+- `app/index.tsx` - Main tracker UI and transaction logic
+- `pages/profile.tsx` - Reusable summary card (balance, income, expense)
+- `app/details.tsx` - Additional page for navigation demo
+- `app/_layout.tsx` - Stack navigation configuration
+
+## Data Persistence
+
+Transactions are saved locally with AsyncStorage under the key:
+
+- `expense-tracker-transactions-v1`
+
+This means data remains available after app restarts on the same device.
